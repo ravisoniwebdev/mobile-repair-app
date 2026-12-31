@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+/* Wide screens: text sits beside the picture. Same rule as SIDE_LAYOUT in lib/scroll.ts */
+@custom-variant side (@media (min-aspect-ratio: 11/10) and (min-width: 640px));
+
+/* Dark mode follows data-theme on <html>, set in app/layout.tsx and by the toggle */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  color-scheme: light;
+  --page: #ffffff;
+  --panel: #f3f3f5;
+  --fg: #111113;
+  --muted: #55555c;
+  --line: #d4d4d8;
+  --dim: #85858c;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #000000;
+  --panel: #1a1a1d;
+  --fg: #ffffff;
+  --muted: #c4c4ca;
+  --line: #3a3a40;
+  --dim: #77777c;
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-panel: var(--panel);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-dim: var(--dim);
+  --color-brand: #ffb514;
+  --font-display: var(--font-bricolage);
+  --font-sans: var(--font-figtree);
+}
+
+body {
+  background: var(--page);
+  color: var(--fg);
+}
+
+.reveal {
+  transition: opacity 0.8s, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-hidden {
+  opacity: 0;
+  transform: translateY(48px);
+}
+
+:focus-visible {
+  outline: 3px solid #4c9aff;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
